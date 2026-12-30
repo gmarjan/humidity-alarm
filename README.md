@@ -34,7 +34,7 @@ A compact, standalone humidity alarm built around an **STM32F103C8T6** microcont
 
 ## Verification & Results
 - **AC Excitation:** Verified via oscilloscope captures in `Humidity Sensor Waveforms/`.
-- **Calibration / Bring-up:** *(For higher accuracy, measure the actual values of resistors R1, R21, R22, R23, and R24 and enter them into their respective constants in main.c file.)*
+- **Calibration / Bring-up:** Measure the actual values of R1, R21, R22, R23, and R24 and update their corresponding macros in `main.c` for higher accuracy, or use 1% resistors.
 
 ## License
 MIT License

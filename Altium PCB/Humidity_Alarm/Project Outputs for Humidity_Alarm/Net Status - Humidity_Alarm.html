@@ -1,0 +1,518 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 { 
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body { 
+			font-family : segoe ui;
+		}
+
+		td, th {  
+			padding: 0.5em;
+			text-align : left;
+		}
+		th { 
+			background-color : #EEEEEE;
+		
+		}
+		th.column1, td.column1 { 
+			width : 50%; 
+		}
+
+        th.column2, td.column2 {
+            width : 25%;
+        }
+
+		table { 
+			width : 100%; 
+            font-size: 0.9em;
+		}
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 5em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error { 
+			color : red;
+			font-weight : bold;
+		}	
+		tr.onmouseout_odd { 
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+			
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);		
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {	
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}	
+	</script><title>Net Status Report</title>
+</head>
+<body onload="document.getElementById('radio_mm').click()"><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><a href="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports" class="customize"><acronym title="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports">customize</acronym></a><h1>Net Status Report</h1>
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">13.06.2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">13:59:15</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc" class="file"><acronym title="D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc">D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc</acronym></a></td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Units:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">
+<form><input type="radio" name="radio_units" id="radio_mm" onclick="changeUnits(this, 'mm')">mm<input type="radio" name="radio_units" id="radio_mil" onclick="changeUnits(this, 'mil')">mils</form>
+</td>
+</tr>
+</table><a name="ID0ZAKATHY1BKZF3SRLVHNEAC5KG1X4G0GITGNEUGGOSEEPXC3TXVP"><table>
+<tr>
+<th class="column1">Nets</th>
+<th class="column2">Layer</th>
+<th class="column3">Length</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1923.228mil|Location2.X=4998.096mil|Location1.Y=2287.402mil|Location2.Y=4406.362mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1923.228mil|Location2.X=4998.096mil|Location1.Y=2287.402mil|Location2.Y=4406.362mil|Absolute=True">GND</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="0">0mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3750.862mil|Location2.X=4937.071mil|Location1.Y=2650.523mil|Location2.Y=3084.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3750.862mil|Location2.X=4937.071mil|Location1.Y=2650.523mil|Location2.Y=3084.079mil|Absolute=True">NetC12_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="18441917">46.8425mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3265.748mil|Location2.X=3891.048mil|Location1.Y=2551.181mil|Location2.Y=3044.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3265.748mil|Location2.X=3891.048mil|Location1.Y=2551.181mil|Location2.Y=3044.709mil|Absolute=True">NetC6_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="8790065">22.3268mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3585.371mil|Location2.X=3953.74mil|Location1.Y=2310.52mil|Location2.Y=3005.339mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3585.371mil|Location2.X=3953.74mil|Location1.Y=2310.52mil|Location2.Y=3005.339mil|Absolute=True">NetC8_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="12106201">30.7498mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4155.393mil|Location2.X=4845.473mil|Location1.Y=2257.681mil|Location2.Y=2874.08mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4155.393mil|Location2.X=4845.473mil|Location1.Y=2257.681mil|Location2.Y=2874.08mil|Absolute=True">NetLS1_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="11972182">30.4093mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4114.347mil|Location2.X=4937.071mil|Location1.Y=3115.685mil|Location2.Y=3277.976mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4114.347mil|Location2.X=4937.071mil|Location1.Y=3115.685mil|Location2.Y=3277.976mil|Absolute=True">NetP1_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="9083268">23.0715mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4138.952mil|Location2.X=4937.071mil|Location1.Y=2915.685mil|Location2.Y=3162.819mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4138.952mil|Location2.X=4937.071mil|Location1.Y=2915.685mil|Location2.Y=3162.819mil|Absolute=True">NetP1_4</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="8435824">21.427mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2482.22mil|Location2.X=3058.148mil|Location1.Y=2474.217mil|Location2.Y=2561.087mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2482.22mil|Location2.X=3058.148mil|Location1.Y=2474.217mil|Location2.Y=2561.087mil|Absolute=True">NetQ1_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="5755026">14.6178mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2519.622mil|Location2.X=2650.322mil|Location1.Y=2596.394mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2519.622mil|Location2.X=2650.322mil|Location1.Y=2596.394mil|Location2.Y=3155.614mil|Absolute=True">NetQ1_3</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="5179568">13.1561mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2259.843mil|Location2.X=2639.826mil|Location1.Y=2560.905mil|Location2.Y=2797.307mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2259.843mil|Location2.X=2639.826mil|Location1.Y=2560.905mil|Location2.Y=2797.307mil|Absolute=True">NetQ2_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="4386627">11.142mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2637.732mil|Location2.X=2722.322mil|Location1.Y=2832.614mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2637.732mil|Location2.X=2722.322mil|Location1.Y=2832.614mil|Location2.Y=3155.614mil|Absolute=True">NetQ2_3</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2626369">6.671mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4373.983mil|Location2.X=4588.646mil|Location1.Y=2789.369mil|Location2.Y=2911.48mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4373.983mil|Location2.X=4588.646mil|Location1.Y=2789.369mil|Location2.Y=2911.48mil|Absolute=True">NetQ3_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2654973">6.7436mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3362.205mil|Location2.X=4013.843mil|Location1.Y=3208.952mil|Location2.Y=3777.678mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3362.205mil|Location2.X=4013.843mil|Location1.Y=3208.952mil|Location2.Y=3777.678mil|Absolute=True">NetR10_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="10726498">27.2453mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2867.267mil|Location2.X=3431.295mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2867.267mil|Location2.X=3431.295mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True">NetR10_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="5657442">14.3699mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3151.512mil|Location2.X=3955.023mil|Location1.Y=3208.952mil|Location2.Y=3830.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3151.512mil|Location2.X=3955.023mil|Location1.Y=3208.952mil|Location2.Y=3830.709mil|Absolute=True">NetR11_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="13525130">34.3538mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2797.267mil|Location2.X=3293.5mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2797.267mil|Location2.X=3293.5mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True">NetR11_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="5094801">12.9408mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2954.661mil|Location2.X=4478.346mil|Location1.Y=2822.772mil|Location2.Y=3866.142mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2954.661mil|Location2.X=4478.346mil|Location1.Y=2822.772mil|Location2.Y=3866.142mil|Absolute=True">NetR12_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="30854859">78.3713mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2726.267mil|Location2.X=3116.335mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2726.267mil|Location2.X=3116.335mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True">NetR12_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="3981496">10.113mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2661.979mil|Location2.X=4649.606mil|Location1.Y=2797.181mil|Location2.Y=4019.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2661.979mil|Location2.X=4649.606mil|Location1.Y=2797.181mil|Location2.Y=4019.685mil|Absolute=True">NetR13_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="37927505">96.3359mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2655.267mil|Location2.X=2919.484mil|Location1.Y=3498.189mil|Location2.Y=3736.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2655.267mil|Location2.X=2919.484mil|Location1.Y=3498.189mil|Location2.Y=3736.255mil|Absolute=True">NetR13_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="3059633">7.7715mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2487.627mil|Location2.X=4629.921mil|Location1.Y=2856.236mil|Location2.Y=3946.85mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2487.627mil|Location2.X=4629.921mil|Location1.Y=2856.236mil|Location2.Y=3946.85mil|Absolute=True">NetR14_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="36793914">93.4565mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.267mil|Location2.X=2762.004mil|Location1.Y=3496.244mil|Location2.Y=3736.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.267mil|Location2.X=2762.004mil|Location1.Y=3496.244mil|Location2.Y=3736.255mil|Absolute=True">NetR14_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="1947379">4.9463mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2515.748mil|Location2.X=4600.76mil|Location1.Y=2895.606mil|Location2.Y=3921.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2515.748mil|Location2.X=4600.76mil|Location1.Y=2895.606mil|Location2.Y=3921.26mil|Absolute=True">NetR15_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="33638950">85.4429mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2513.267mil|Location2.X=2604.524mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2513.267mil|Location2.X=2604.524mil|Location1.Y=3498.189mil|Location2.Y=3716.57mil|Absolute=True">NetR15_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="1605651">4.0784mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2138.921mil|Location2.X=4569.573mil|Location1.Y=2936.645mil|Location2.Y=3901.575mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2138.921mil|Location2.X=4569.573mil|Location1.Y=2936.645mil|Location2.Y=3901.575mil|Absolute=True">NetR16_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="34357189">87.2673mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2316.737mil|Location2.X=2509.322mil|Location1.Y=3498.189mil|Location2.Y=3727.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2316.737mil|Location2.X=2509.322mil|Location1.Y=3498.189mil|Location2.Y=3727.44mil|Absolute=True">NetR16_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2385618">6.0595mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2119.886mil|Location2.X=4494.095mil|Location1.Y=2974.347mil|Location2.Y=3882.565mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2119.886mil|Location2.X=4494.095mil|Location1.Y=2974.347mil|Location2.Y=3882.565mil|Absolute=True">NetR17_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="36122444">91.751mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2119.886mil|Location2.X=2438.322mil|Location1.Y=3498.189mil|Location2.Y=3736.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2119.886mil|Location2.X=2438.322mil|Location1.Y=3498.189mil|Location2.Y=3736.255mil|Absolute=True">NetR17_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="4559864">11.5821mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3976.551mil|Location2.X=4238.381mil|Location1.Y=3208.952mil|Location2.Y=3448.819mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3976.551mil|Location2.X=4238.381mil|Location1.Y=3208.952mil|Location2.Y=3448.819mil|Absolute=True">NetR18_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="4509076">11.4531mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.38mil|Location2.X=4250.119mil|Location1.Y=2552.957mil|Location2.Y=2961.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.38mil|Location2.X=4250.119mil|Location1.Y=2552.957mil|Location2.Y=2961.048mil|Absolute=True">NetR19_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="6921919">17.5817mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3655.319mil|Location2.X=4042.4mil|Location1.Y=2474.216mil|Location2.Y=2752.001mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3655.319mil|Location2.X=4042.4mil|Location1.Y=2474.216mil|Location2.Y=2752.001mil|Absolute=True">NetR1_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="5801028">14.7346mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3655.319mil|Location2.X=3891.048mil|Location1.Y=2777.44mil|Location2.Y=2985.653mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3655.319mil|Location2.X=3891.048mil|Location1.Y=2777.44mil|Location2.Y=2985.653mil|Absolute=True">NetR21_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2691139">6.8355mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3379.729mil|Location2.X=3643.417mil|Location1.Y=2310.52mil|Location2.Y=2625.076mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3379.729mil|Location2.X=3643.417mil|Location1.Y=2310.52mil|Location2.Y=2625.076mil|Absolute=True">NetR22_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="4709270">11.9615mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3379.729mil|Location2.X=3891.048mil|Location1.Y=2650.515mil|Location2.Y=3025.023mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3379.729mil|Location2.X=3891.048mil|Location1.Y=2650.515mil|Location2.Y=3025.023mil|Absolute=True">NetR22_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="6422445">16.313mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.065mil|Location2.X=4348.544mil|Location1.Y=2659.386mil|Location2.Y=2961.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.065mil|Location2.X=4348.544mil|Location1.Y=2659.386mil|Location2.Y=2961.048mil|Absolute=True">NetR26_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="9626493">24.4513mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2141.733mil|Location2.X=4014.079mil|Location1.Y=2515.748mil|Location2.Y=2961.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2141.733mil|Location2.X=4014.079mil|Location1.Y=2515.748mil|Location2.Y=2961.048mil|Absolute=True">NetR2_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="23400723">59.4378mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2218.311mil|Location2.X=2438.322mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2218.311mil|Location2.X=2438.322mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True">NetR2_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="3146352">7.9917mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2279.527mil|Location2.X=4053.213mil|Location1.Y=2496.063mil|Location2.Y=2961.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2279.527mil|Location2.X=4053.213mil|Location1.Y=2496.063mil|Location2.Y=2961.048mil|Absolute=True">NetR3_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="24495773">62.2193mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2336.421mil|Location2.X=2509.322mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2336.421mil|Location2.X=2509.322mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True">NetR3_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="3197790">8.1224mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2246mil|Location2.X=4151.638mil|Location1.Y=2456.693mil|Location2.Y=2961.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2246mil|Location2.X=4151.638mil|Location1.Y=2456.693mil|Location2.Y=2961.048mil|Absolute=True">NetR4_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="28760682">73.0521mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2474.216mil|Location2.X=2580.322mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2474.216mil|Location2.X=2580.322mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True">NetR4_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2721097">6.9116mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3072.772mil|Location2.X=4230.378mil|Location1.Y=2474.217mil|Location2.Y=3415.354mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3072.772mil|Location2.X=4230.378mil|Location1.Y=2474.217mil|Location2.Y=3415.354mil|Absolute=True">NetR5_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="22746566">57.7763mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2141.732mil|Location2.X=4171.323mil|Location1.Y=2499.794mil|Location2.Y=3330.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2141.732mil|Location2.X=4171.323mil|Location1.Y=2499.794mil|Location2.Y=3330.709mil|Absolute=True">NetR6_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="28392813">72.1177mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2712.598mil|Location2.X=4112.268mil|Location1.Y=2594.488mil|Location2.Y=3364.236mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2712.598mil|Location2.X=4112.268mil|Location1.Y=2594.488mil|Location2.Y=3364.236mil|Absolute=True">NetR7_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="22832266">57.994mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2712.598mil|Location2.X=2821.059mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2712.598mil|Location2.X=2821.059mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True">NetR7_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2611724">6.6338mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2850.394mil|Location2.X=4092.583mil|Location1.Y=2614.173mil|Location2.Y=3403.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2850.394mil|Location2.X=4092.583mil|Location1.Y=2614.173mil|Location2.Y=3403.606mil|Absolute=True">NetR8_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="22073195">56.0659mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2797.267mil|Location2.X=2958.854mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2797.267mil|Location2.X=2958.854mil|Location1.Y=2836.495mil|Location2.Y=3155.614mil|Absolute=True">NetR8_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2888400">7.3365mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3013.717mil|Location2.X=4033.528mil|Location1.Y=2653.543mil|Location2.Y=3403.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3013.717mil|Location2.X=4033.528mil|Location1.Y=2653.543mil|Location2.Y=3403.606mil|Absolute=True">NetR9_1</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="19408513">49.2976mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2867.267mil|Location2.X=3096.649mil|Location1.Y=2827.68mil|Location2.Y=3155.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2867.267mil|Location2.X=3096.649mil|Location1.Y=2827.68mil|Location2.Y=3155.614mil|Absolute=True">NetR9_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="2800852">7.1142mm
+			</a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3840.488mil|Location2.X=4734.316mil|Location1.Y=2785.433mil|Location2.Y=3675.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3840.488mil|Location2.X=4734.316mil|Location1.Y=2785.433mil|Location2.Y=3675.26mil|Absolute=True">NetSW1_2</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="18650207">47.3715mm
+			</a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2557.024mil|Location2.X=5020.698mil|Location1.Y=2237.996mil|Location2.Y=4556.362mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Radioelectronics\R&amp;D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2557.024mil|Location2.X=5020.698mil|Location1.Y=2237.996mil|Location2.Y=4556.362mil|Absolute=True">VDD</acronym></a></td>
+<td class="column2">Signal Layers Only</td>
+<td class="column3"><a name="coordinate" value="0">0mm
+			</a></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

@@ -1,0 +1,20 @@
+Output: Gerber Files
+Type  : Gerber
+From  : Variant [[No Variations]] of Project [Humidity_Alarm.PrjPcb]
+   Generated File[Humidity_Alarm.GTO]
+   Generated File[Humidity_Alarm.GTP]
+   Generated File[Humidity_Alarm.GTS]
+   Generated File[Humidity_Alarm.GTL]
+   Generated File[Humidity_Alarm.GBL]
+   Generated File[Humidity_Alarm.GBS]
+   Generated File[Humidity_Alarm.GBP]
+   Generated File[Humidity_Alarm.GBO]
+   Generated File[Humidity_Alarm.GM]
+   Generated File[Humidity_Alarm.EXTREP]
+   Generated File[Humidity_Alarm.REP]
+
+
+Files Generated   : 11
+Documents Printed : 0
+
+Finished Output Generation At 17:18:35 On 12.11.2026

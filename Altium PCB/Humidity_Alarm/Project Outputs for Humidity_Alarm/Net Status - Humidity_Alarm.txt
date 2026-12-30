@@ -1,0 +1,59 @@
+Net Status Report
+Filename     : D:\Radioelectronics\R&D\Humidity Alarm\Altium PCB\Humidity_Alarm\Humidity_Alarm.PcbDoc
+Date         : 13.06.2026
+Time         : 13:59:15
+Time Elapsed : 00:00:00
+
+Nets, Layer, Length
+    GND, Signal Layers Only, 0mm
+    NetC12_1, Signal Layers Only, 46.8425mm
+    NetC6_1, Signal Layers Only, 22.3268mm
+    NetC8_2, Signal Layers Only, 30.7498mm
+    NetLS1_2, Signal Layers Only, 30.4093mm
+    NetP1_2, Signal Layers Only, 23.0715mm
+    NetP1_4, Signal Layers Only, 21.427mm
+    NetQ1_1, Signal Layers Only, 14.6178mm
+    NetQ1_3, Signal Layers Only, 13.1561mm
+    NetQ2_1, Signal Layers Only, 11.142mm
+    NetQ2_3, Signal Layers Only, 6.671mm
+    NetQ3_1, Signal Layers Only, 6.7436mm
+    NetR10_1, Signal Layers Only, 27.2453mm
+    NetR10_2, Signal Layers Only, 14.3699mm
+    NetR11_1, Signal Layers Only, 34.3538mm
+    NetR11_2, Signal Layers Only, 12.9408mm
+    NetR12_1, Signal Layers Only, 78.3713mm
+    NetR12_2, Signal Layers Only, 10.113mm
+    NetR13_1, Signal Layers Only, 96.3359mm
+    NetR13_2, Signal Layers Only, 7.7715mm
+    NetR14_1, Signal Layers Only, 93.4565mm
+    NetR14_2, Signal Layers Only, 4.9463mm
+    NetR15_1, Signal Layers Only, 85.4429mm
+    NetR15_2, Signal Layers Only, 4.0784mm
+    NetR16_1, Signal Layers Only, 87.2673mm
+    NetR16_2, Signal Layers Only, 6.0595mm
+    NetR17_1, Signal Layers Only, 91.751mm
+    NetR17_2, Signal Layers Only, 11.5821mm
+    NetR18_1, Signal Layers Only, 11.4531mm
+    NetR19_2, Signal Layers Only, 17.5817mm
+    NetR1_1, Signal Layers Only, 14.7346mm
+    NetR21_1, Signal Layers Only, 6.8355mm
+    NetR22_1, Signal Layers Only, 11.9615mm
+    NetR22_2, Signal Layers Only, 16.313mm
+    NetR26_1, Signal Layers Only, 24.4513mm
+    NetR2_1, Signal Layers Only, 59.4378mm
+    NetR2_2, Signal Layers Only, 7.9917mm
+    NetR3_1, Signal Layers Only, 62.2193mm
+    NetR3_2, Signal Layers Only, 8.1224mm
+    NetR4_1, Signal Layers Only, 73.0521mm
+    NetR4_2, Signal Layers Only, 6.9116mm
+    NetR5_1, Signal Layers Only, 57.7763mm
+    NetR6_1, Signal Layers Only, 72.1177mm
+    NetR7_1, Signal Layers Only, 57.994mm
+    NetR7_2, Signal Layers Only, 6.6338mm
+    NetR8_1, Signal Layers Only, 56.0659mm
+    NetR8_2, Signal Layers Only, 7.3365mm
+    NetR9_1, Signal Layers Only, 49.2976mm
+    NetR9_2, Signal Layers Only, 7.1142mm
+    NetSW1_2, Signal Layers Only, 47.3715mm
+    VDD, Signal Layers Only, 0mm
+count : 51

@@ -1,0 +1,35 @@
+# OS & Office temp files
+Thumbs.db
+Desktop.ini
+~$*
+
+# Visual Studio / editor metadata
+.vs/
+*.user
+*.suo
+
+# Altium Designer backups, previews, archives, and ECO logs
+History/
+__Previews/
+Project Logs for Humidity_Alarm/
+*.Zip
+*.REP
+*.lck
+*.LOG
+
+# STM32CubeIDE build outputs
+Debug/
+Release/
+*.launch
+
+# Keil uVision build outputs
+Objects/
+Listings/
+*.uvguix.*
+*.bak
+
+# LTspice outputs & logs
+*.raw
+*.fft
+*.op.raw
+*.log

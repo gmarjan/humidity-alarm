@@ -1,0 +1,20 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: Humidity_Alarm.PcbDoc   12.11.2026  17:17:51
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : Humidity_Alarm.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.3mm (12mil)                                             Round             55        PTH        297.06mm (11.70inch)
+T2      0.65mm (26mil)                                            Round             2         PTH        5.00mm (0.20inch)
+T3      0.8mm (31mil)                                             Round             2         PTH        3.05mm (0.12inch)
+T4      0.9mm (35mil)                                             Round             16        PTH        36.65mm (1.44inch)
+T5      1.1mm (43mil)                                             Round             5         PTH        10.16mm (0.40inch)
+T6      1.85mm (73mil)                                            Round             2         PTH        25.40mm (1.00inch)
+T7      3mm (118mil)                                              Round             2         NPTH       63.58mm (2.50inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              84
+
+Total Processing Time (hh:mm:ss) : 00:00:00

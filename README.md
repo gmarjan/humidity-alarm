@@ -12,7 +12,6 @@ A compact, standalone humidity alarm built around an **STM32F103C8T6** microcont
 | Folder / File | Description |
 | :--- | :--- |
 | `Altium PCB/` | Altium Designer project (`.PrjPcb`), schematic, PCB layout, and local `.PcbLib` libraries (`2_Digit_Segment`, `BK-880`, `HR202L`) |
-| `Cube IDE/` | STM32CubeIDE firmware project and configuration |
 | `Keil Project2/` | Keil uVision firmware project |
 | `LT Spice/` | Analog front-end / excitation circuit simulations (`.asc`) |
 | `Description.docx` | Detailed design notes and documentation |
